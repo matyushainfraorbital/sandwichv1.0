@@ -48,7 +48,6 @@
       align-items: center;
     }
 
-    /* Шапка */
     header {
       width: 100%;
       text-align: center;
@@ -93,7 +92,6 @@
       color: var(--muted);
     }
 
-    /* Экраны */
     .screen {
       display: none;
       width: 100%;
@@ -111,7 +109,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Карточки и кнопки */
     .menu-grid {
       width: 100%;
       display: grid;
@@ -224,7 +221,6 @@
       color: var(--accent);
     }
 
-    /* Карточка задания */
     .card {
       width: 100%;
       background: var(--surface);
@@ -283,7 +279,6 @@
       color: var(--muted);
     }
 
-    /* Дроби */
     .frac {
       display: inline-flex;
       flex-direction: column;
@@ -341,7 +336,6 @@
       min-width: 180px;
     }
 
-    /* Таймер и пробный вариант */
     .timer-pill {
       font-variant-numeric: tabular-nums;
       font-size: 1.1rem;
@@ -414,6 +408,60 @@
       display: block;
     }
 
+    /* Список */
+    .list-section {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .list-section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    .list-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .list-item-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 1.02rem;
+    }
+
+    .list-item-body {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .list-formula {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      font-size: 1.08rem;
+    }
+
     @media (max-width: 480px) {
       .brand { font-size: 1.75rem; }
       .question-text { font-size: 1.2rem; }
@@ -434,7 +482,7 @@
         </div>
         <span>бутерброд</span>
       </div>
-      <div class="subtitle">тренажёр физических диктантов</div>
+      <div class="subtitle">тренажер физических диктантов</div>
     </header>
 
     <!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ -->
@@ -451,7 +499,15 @@
         <button class="mode-card" onclick="openMockIntro()">
           <div>
             <div class="mode-card-title">2. Пробный вариант</div>
-            <div class="mode-card-desc">Реальный «бутерброд» из 3 номеров на время (с таймером на 5 минут)</div>
+            <div class="mode-card-desc">Реальный «бутерброд» из 3 слоёв на время (таймер 5 минут)</div>
+          </div>
+          <div class="mode-arrow">→</div>
+        </button>
+
+        <button class="mode-card" onclick="openFullList()">
+          <div>
+            <div class="mode-card-title">3. Список</div>
+            <div class="mode-card-desc">Все формулы, величины и определения</div>
           </div>
           <div class="mode-arrow">→</div>
         </button>
@@ -485,7 +541,7 @@
         <button class="mode-card" onclick="startTraining(3)">
           <div>
             <div class="mode-card-title">Задание 3 — Определения</div>
-            <div class="mode-card-desc">Явления, процессы и понятия (29 билетов)</div>
+            <div class="mode-card-desc">Явления, процессы и понятия (28 билетов)</div>
           </div>
           <div class="mode-arrow">→</div>
         </button>
@@ -500,7 +556,7 @@
       </div>
 
       <div class="card">
-        <div class="task-label" id="train-task-hint">Запиши формулу:</div>
+        <div class="task-label" id="train-task-hint">Напишите формулу:</div>
         <div class="question-text" id="train-question"></div>
 
         <div class="answer-box" id="train-answer"></div>
@@ -537,7 +593,7 @@
       </div>
     </section>
 
-    <!-- ЭКРАН 5: ПРОХОЖДЕНИЕ ПРОБНОГО ВАРИАНТА -->
+    <!-- ЭКРАН 5: ПРОБНЫЙ ВАРИАНТ В ПРОЦЕССЕ -->
     <section id="screen-mock-run" class="screen">
       <div class="top-bar">
         <button class="btn btn-outline" onclick="cancelMockTest()">← В меню</button>
@@ -557,6 +613,20 @@
         </button>
       </div>
     </section>
+
+    <!-- ЭКРАН 6: ПОЛНЫЙ СПИСОК -->
+    <section id="screen-list" class="screen">
+      <div class="top-bar">
+        <button class="btn btn-outline" onclick="goHome()">← Назад</button>
+        <span class="badge">Список</span>
+      </div>
+
+      <div id="full-list-container" style="width: 100%;"></div>
+
+      <button class="btn btn-outline btn-block" style="margin-top: 8px;" onclick="goHome()">
+        ← Назад
+      </button>
+    </section>
   </div>
 
   <script>
@@ -566,54 +636,67 @@
       formulas: [
         {
           title: "Связь температур по шкалам Цельсия и Кельвина",
+          raw: "T = t + 273",
           html: `<div class="formula-display">T = t + 273</div>`
         },
         {
           title: "Количество теплоты при нагревании / охлаждении",
-          html: `<div class="formula-display">Q = c · m · (t<sub>кон.</sub> − t<sub>нач.</sub>)</div>`
+          raw: "Q = c m (t<sub>кон.</sub> − t<sub>нач.</sub>)",
+          html: `<div class="formula-display">Q = c m (t<sub>кон.</sub> − t<sub>нач.</sub>)</div>`
         },
         {
           title: "Уравнение теплового баланса (УТБ)",
+          raw: "|Q<sub>отд.</sub>| = Q<sub>пол.</sub> <span class='or-divider'>или</span> Q<sub>1</sub> + Q<sub>2</sub> + … = 0",
           html: `<div class="formula-display">|Q<sub>отд.</sub>| = Q<sub>пол.</sub> <span class="or-divider">или</span> Q<sub>1</sub> + Q<sub>2</sub> + … = 0</div>`
         },
         {
           title: "Количество теплоты при сгорании топлива",
+          raw: "Q = q · m",
           html: `<div class="formula-display">Q = q · m</div>`
         },
         {
           title: "Полная энергия системы тел",
+          raw: "E<sub>п</sub> = E<sub>мех</sub> + U",
           html: `<div class="formula-display">E<sub>п</sub> = E<sub>мех</sub> + U</div>`
         },
         {
           title: "Первое начало термодинамики",
+          raw: "ΔU = A + Q <span class='or-divider'>или</span> Q = ΔU + A<sub>собств</sub>",
           html: `<div class="formula-display">ΔU = A + Q <span class="or-divider">или</span> Q = ΔU + A<sub>собств</sub></div>`
         },
         {
           title: "Количество теплоты при плавлении",
+          raw: "Q = λ · m",
           html: `<div class="formula-display">Q = λ · m</div>`
         },
         {
           title: "Количество теплоты при кристаллизации",
+          raw: "Q = −λ · m",
           html: `<div class="formula-display">Q = −λ · m</div>`
         },
         {
           title: "Количество теплоты при кипении (парообразовании)",
+          raw: "Q = L · m",
           html: `<div class="formula-display">Q = L · m</div>`
         },
         {
           title: "Количество теплоты при конденсации",
+          raw: "Q = −L · m",
           html: `<div class="formula-display">Q = −L · m</div>`
         },
         {
           title: "Абсолютная влажность воздуха",
+          raw: `ρ<sub>абс</sub> = ${frac("m<sub>пара</sub>", "V<sub>возд</sub>")}`,
           html: `<div class="formula-display">ρ<sub>абс</sub> = ${frac("m<sub>пара</sub>", "V<sub>возд</sub>")}</div>`
         },
         {
           title: "Относительная влажность воздуха",
+          raw: `φ = ${frac("ρ<sub>абс</sub>", "ρ<sub>нас</sub>")} · 100%`,
           html: `<div class="formula-display">φ = ${frac("ρ<sub>абс</sub>", "ρ<sub>нас</sub>")} · 100%</div>`
         },
         {
           title: "КПД теплового двигателя",
+          raw: `η = ${frac("A", "Q<sub>нагр</sub>")} = ${frac("Q<sub>нагр</sub> − Q<sub>хол</sub>", "Q<sub>нагр</sub>")}`,
           html: `<div class="formula-display">η = ${frac("A", "Q<sub>нагр</sub>")} = ${frac("Q<sub>нагр</sub> − Q<sub>хол</sub>", "Q<sub>нагр</sub>")}</div>`
         }
       ],
@@ -691,7 +774,7 @@
         { term: "Температура", def: "характеристика скорости теплового движения частиц." },
         { term: "Термометр", def: "прибор для измерения температуры." },
         { term: "Теплопередача (теплообмен)", def: "процесс изменения внутренней энергии без совершения работы." },
-        { term: "Теплопроводность", def: "передача энергии от более нагретых тел к менее нагретым без переноса вещества." },
+        { term: "Теплопроводность", def: "передача энергии от более нагретых участков тела к менее нагретым без переноса вещества." },
         { term: "Конвекция", def: "перенос внутренней энергии струями жидкости или газа." },
         { term: "Излучение", def: "передача энергии от более нагретых тел к менее нагретым электромагнитными волнами." },
         { term: "Топливо", def: "вещество, которое при химической реакции горения выделяет теплоту." },
@@ -699,13 +782,7 @@
         { term: "Первое начало термодинамики", def: "частный случай закона сохранения энергии: полученное системой количество теплоты идёт на изменение её внутренней энергии и (или) совершение системой механической работы." },
         { term: "Плавление", def: "процесс перехода вещества из твёрдого состояния в жидкое." },
         { term: "Кристаллизация", def: "переход вещества из жидкого состояния в твёрдое." },
-        {
-          term: "Парообразование",
-          variants: [
-            "процесс перехода вещества из жидкого в газ.",
-            "явление покидания поверхности жидкости её молекулами (испарение) / процесс парообразования по всему объёму жидкости (кипение)."
-          ]
-        },
+        { term: "Парообразование", def: "процесс перехода вещества из жидкого в газ." },
         { term: "Испарение", def: "явление покидания поверхности жидкости её молекулами." },
         {
           term: "Конденсация",
@@ -733,6 +810,7 @@
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function goHome() {
@@ -747,6 +825,58 @@
     function openMockIntro() {
       stopMockTimer();
       showScreen('screen-mock-intro');
+    }
+
+    function openFullList() {
+      const container = document.getElementById('full-list-container');
+
+      const formulasHtml = DB.formulas.map((f, idx) => `
+        <div class="list-item">
+          <div class="list-item-title">${idx + 1}. ${f.title}</div>
+          <div class="list-formula">${f.raw}</div>
+        </div>
+      `).join('');
+
+      const quantitiesHtml = DB.quantities.map((q, idx) => `
+        <div class="list-item">
+          <div class="list-item-title">${idx + 1}. ${q.name}</div>
+          <div class="list-item-body">
+            <div><span class="qty-key">Определение:</span> ${q.def}</div>
+            <div><span class="qty-key">Обозначение:</span> <strong>${q.symbol}</strong> &nbsp;|&nbsp; <span class="qty-key">Ед. изм.:</span> <strong>${q.unit}</strong></div>
+          </div>
+        </div>
+      `).join('');
+
+      const definitionsHtml = DB.definitions.map((d, idx) => {
+        const body = d.variants
+          ? d.variants.map((v, i) => `<div><strong>Вариант ${i + 1}:</strong> ${v}</div>`).join('')
+          : `<div>${d.def}</div>`;
+        return `
+          <div class="list-item">
+            <div class="list-item-title">${idx + 1}. ${d.term}</div>
+            <div class="list-item-body">${body}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="list-section">
+          <div class="list-section-title">1. Формулы:</div>
+          ${formulasHtml}
+        </div>
+
+        <div class="list-section">
+          <div class="list-section-title">2. Величины:</div>
+          ${quantitiesHtml}
+        </div>
+
+        <div class="list-section">
+          <div class="list-section-title">3. Определения:</div>
+          ${definitionsHtml}
+        </div>
+      `;
+
+      showScreen('screen-list');
     }
 
     function renderQuantityAnswer(q) {
@@ -775,13 +905,13 @@
 
       if (category === 1) {
         badge.textContent = 'Задание 1 • Формулы';
-        hint.textContent = 'Формула:';
+        hint.textContent = 'Запиши формулу:';
       } else if (category === 2) {
         badge.textContent = 'Задание 2 • Величины';
-        hint.textContent = 'Величина: определение, обозначение, единица измерения:';
+        hint.textContent = 'Определение, обозначение, единица измерения:';
       } else {
         badge.textContent = 'Задание 3 • Определения';
-        hint.textContent = 'Определение:';
+        hint.textContent = 'Дай определение понятию:';
       }
 
       showScreen('screen-train-card');
