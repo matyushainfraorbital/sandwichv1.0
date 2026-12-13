@@ -499,7 +499,7 @@
         <button class="mode-card" onclick="openMockIntro()">
           <div>
             <div class="mode-card-title">2. Пробный вариант</div>
-            <div class="mode-card-desc">Реальный «бутерброд» из 3 слоёв на время (таймер 5 минут)</div>
+            <div class="mode-card-desc">Реальный "бутерброд" из 3 номеров на время с таймером на 5 минут</div>
           </div>
           <div class="mode-arrow">→</div>
         </button>
@@ -525,7 +525,7 @@
         <button class="mode-card" onclick="startTraining(1)">
           <div>
             <div class="mode-card-title">Задание 1 — Формулы</div>
-            <div class="mode-card-desc">Все изученные формулы (13 билетов)</div>
+            <div class="mode-card-desc">Все изученные формулы (15 билетов)</div>
           </div>
           <div class="mode-arrow">→</div>
         </button>
@@ -533,7 +533,7 @@
         <button class="mode-card" onclick="startTraining(2)">
           <div>
             <div class="mode-card-title">Задание 2 — Величины</div>
-            <div class="mode-card-desc">Определение, обозначение и единица измерения (10 билетов)</div>
+            <div class="mode-card-desc">Определение, обозначение и единица измерения (11 билетов)</div>
           </div>
           <div class="mode-arrow">→</div>
         </button>
@@ -541,7 +541,7 @@
         <button class="mode-card" onclick="startTraining(3)">
           <div>
             <div class="mode-card-title">Задание 3 — Определения</div>
-            <div class="mode-card-desc">Явления, процессы и понятия (28 билетов)</div>
+            <div class="mode-card-desc">Явления, процессы и понятия (31 билет)</div>
           </div>
           <div class="mode-arrow">→</div>
         </button>
@@ -698,7 +698,16 @@
           title: "КПД теплового двигателя",
           raw: `η = ${frac("A", "Q<sub>нагр</sub>")} = ${frac("Q<sub>нагр</sub> − Q<sub>хол</sub>", "Q<sub>нагр</sub>")}`,
           html: `<div class="formula-display">η = ${frac("A", "Q<sub>нагр</sub>")} = ${frac("Q<sub>нагр</sub> − Q<sub>хол</sub>", "Q<sub>нагр</sub>")}</div>`
-        }
+        },
+        {
+          title: "Сила Кулона",
+          html: `<div class="formula-display">F<sub>кул</sub> = k · ${frac("|q<sub>1</sub>| · |q<sub>2</sub>|", "r<sup>2</sup>")}</div>`
+        },
+        {
+          title: "Закон сохранения заряда",
+          html: `<div class="formula-display">q<sub>01</sub> + q<sub>02</sub> + … = q<sub>1</sub> + q<sub>2</sub> + … <span class="or-divider">или</span> Σ q<sub>i</sub> = const</div>`
+        },
+        
       ],
 
       quantities: [
@@ -761,6 +770,12 @@
           def: "отношение абсолютной влажности к плотности насыщенного пара при данной температуре.",
           symbol: "φ",
           unit: "[φ] = %"
+        },
+        {
+          name: "Электрический заряд",
+          def: "физическая величина, показывающая способность наэлектризованных тел взаимодействовать друг с другом.",
+          symbol: "q",
+          unit: "[q] = Кл"
         }
       ],
 
@@ -798,7 +813,10 @@
         { term: "Кипение", def: "процесс парообразования по всему объёму жидкости." },
         { term: "Точка росы", def: "температура, при которой водяной пар становится насыщенным." },
         { term: "Тепловой двигатель", def: "устройство, совершающее механическую работу за счёт энергии сжигаемого топлива." },
-        { term: "Мёртвые точки", def: "крайние положения поршня в цилиндре." }
+        { term: "Мёртвые точки", def: "крайние положения поршня в цилиндре." },
+        { term: "Электризация", def: "процесс сообщения телу электрического заряда." },
+        { term: "Фотоэффект", def: "электризация при помощи электромагнитных волн." },
+        { term: "Закон (сила) Кулона", def: "два заряженных тела взаимодействуют друг с другом с силой, прямо пропорциональной модулям их зарядов и обратно пропорциональной квадрату расстояния между ними." }
       ]
     };
 
