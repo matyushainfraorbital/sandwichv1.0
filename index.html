@@ -468,6 +468,21 @@
       .formula-display { font-size: 1.25rem; }
       .card { padding: 22px 18px; }
     }
+
+    .vec {
+      position: relative;
+      display: inline-block;
+    }
+    .vec::after {
+      content: "→";
+      position: absolute;
+      top: -0.62em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72em;
+      font-weight: 700;
+      line-height: 1;
+    }    
   </style>
 </head>
 <body>
@@ -726,8 +741,8 @@
   },
   {
     title: "Принцип суперпозиции полей",
-    raw: `E = E<sub>1</sub> + E<sub>2</sub> + … (векторная сумма)`,
-    html: `<div class="formula-display">E⃗ = E⃗<sub>1</sub> + E⃗<sub>2</sub> + …</div>`
+    raw: `<span class="vec">E</span> = <span class="vec">E</span><sub>1</sub> + <span class="vec">E</span><sub>2</sub> + …`,
+    html: `<div class="formula-display"><span class="vec">E</span> = <span class="vec">E</span><sub>1</sub> + <span class="vec">E</span><sub>2</sub> + …</div>`
   }
 ],
 
@@ -799,12 +814,12 @@
           unit: "[q] = Кл"
         },
         {
-           name: "Напряжённость поля",
-           def: "векторная физическая величина, численно равная отношению силы, действующей на заряд, помещённый в данную точку поля, к величине этого заряда.",
-           symbol: "E⃗",
-           unit: "[E] = Н / Кл = В / м"
-         }
-       ],
+          name: "Напряжённость поля",
+          def: "векторная физическая величина, численно равная отношению силы, действующей на заряд, помещённый в данную точку поля, к величине этого заряда.",
+          symbol: `<span class="vec">E</span>`,
+          unit: "[E] = Н / Кл = В / м"
+        },
+      ],
 
       definitions: [
         { term: "Смачивание", def: "явление растекания жидкости по поверхности твёрдого тела." },
